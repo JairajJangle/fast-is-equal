@@ -6,6 +6,8 @@ module.exports = {
     [
       '@semantic-release/commit-analyzer', // Analyzes commits for version bumping
       {
+        // Same preset as the release notes, so `feat!:` releases a major
+        preset: 'conventionalcommits',
         releaseRules: [
           { type: 'perf', release: 'minor' }, // perf commits bump minor (default is patch); other types keep default rules
           { type: 'docs', scope: 'readme', release: 'patch' } // readme is the npm showcase - republish so npmjs.com picks it up
